@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex LAN Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">C</span>
+        <div>
+          <h1>Codex</h1>
+          <p id="status">连接中</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a id="connectLink" class="button-link" href="/connect.html" title="连接手机">连接</a>
+        <button id="refresh" type="button" title="刷新">↻</button>
+        <label class="switch" title="显示工具调用">
+          <input id="tools" type="checkbox" />
+          <span>工具</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sessions-panel" aria-label="全部对话">
+        <div class="sessions-head">
+          <h2>全部对话</h2>
+          <span id="sessionCount">0</span>
+        </div>
+        <input
+          id="search"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索标题、目录或消息"
+          aria-label="搜索对话"
+        />
+        <div id="sessionList" class="session-list"></div>
+      </aside>
+
+      <section class="conversation" aria-label="对话内容">
+        <div class="conversation-head">
+          <div>
+            <h2 id="conversationTitle">未选择对话</h2>
+            <p id="sessionMeta" class="meta"></p>
+          </div>
+          <div class="conversation-actions">
+            <button id="copyConversation" type="button" disabled>复制全部</button>
+            <button id="jumpLatest" type="button" disabled>最新</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <button
+          id="toggleComposer"
+          class="composer-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="composer"
+        >
+          写消息
+        </button>
+        <form id="composer" class="composer">
+          <div class="composer-head">
+            <span>发送到桌面端</span>
+            <button id="closeComposer" type="button">收起</button>
+          </div>
+          <textarea
+            id="prompt"
+            rows="3"
+            placeholder="发送给本机会话执行..."
+            aria-label="发送给 Codex 的文本"
+          ></textarea>
+          <div class="composer-actions">
+            <select id="sandbox" aria-label="执行模式">
+              <option value="workspace-write">可写工作区</option>
+              <option value="read-only">只读</option>
+            </select>
+            <button id="cancelJob" type="button">取消</button>
+            <button id="sendPrompt" type="submit">发送</button>
+          </div>
+          <div id="jobStatus" class="job-status">空闲</div>
+          <details id="jobOutput" class="job-output">
+            <summary>运行输出</summary>
+            <pre id="jobOutputText"></pre>
+          </details>
+        </form>
+      </section>
+    </main>
+    <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

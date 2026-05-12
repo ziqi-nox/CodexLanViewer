@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>连接 Codex LAN Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="connect-page">
+    <main class="connect-shell">
+      <section class="connect-main">
+        <div class="brand connect-brand">
+          <span class="mark">C</span>
+          <div>
+            <h1>Codex LAN Viewer</h1>
+            <p id="connectStatus">正在检查本机服务</p>
+          </div>
+        </div>
+
+        <div class="qr-panel">
+          <img id="qrCode" alt="手机扫码打开 Codex LAN Viewer" />
+        </div>
+
+        <div class="connect-actions">
+          <a id="openApp" class="button-link primary" href="/">打开本机页面</a>
+          <button id="copyLink" type="button">复制手机链接</button>
+          <button id="refreshDiagnostics" type="button">重新检查</button>
+        </div>
+
+        <label class="share-link">
+          <span>手机访问地址</span>
+          <input id="mobileUrl" readonly />
+        </label>
+
+        <p class="security-note">
+          只把这个链接发给可信的人。拿到链接的人可以在同一局域网内向这台电脑上的 Codex 发送任务。
+        </p>
+      </section>
+
+      <aside class="diagnostics-panel">
+        <h2>诊断</h2>
+        <div id="diagnosticsList" class="diagnostics-list"></div>
+      </aside>
+    </main>
+
+    <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+    <script src="/connect.js"></script>
+  </body>
+</html>
